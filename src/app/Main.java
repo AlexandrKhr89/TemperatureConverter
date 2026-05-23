@@ -2,6 +2,9 @@ package app;
 
 public class Main {
 
+    private static final double FAHRENHEIT_FREEZING_POINT = 32.0;
+    private static final double CELSIUS_CONVERSION_SCALE = 5.0 / 9.0;
+
     public static void main(String[] args){
         System.out.println("App for temperatures converting.");
         System.out.println("Version 1.0");
@@ -11,20 +14,30 @@ public class Main {
         double celsius = convFahrenheitToCelsius(degreeFToC);
         double fahrenheit = convCelsiusToFahrenheit(degreeCToF);
 
-        String conversion_result = "Result: %.2f degrees Fahrenheit is equal to %.2f degrees Celsius.";
-        conversion_result = String.format(conversion_result, degreeFToC, celsius);
-        System.out.println(conversion_result);
-
-        String clsToFrtResult = "Result: %.2f degrees Celsius is equal to %.2f degrees Fahrenheit.";
-        System.out.println(String.format(clsToFrtResult, degreeCToF, fahrenheit));
+        System.out.printf("Result: %.2f degrees Fahrenheit is equal to %.2f degrees Celsius.\n", degreeFToC, celsius);
+        System.out.printf("Result: %.2f degrees Celsius is equal to %.2f degrees Fahrenheit.\n", degreeCToF, fahrenheit);
 
     }
 
+    /**
+     * Converts a temperature from Fahrenheit to Celsius.
+     * Formula: (Fahrenheit - 32) * (5/9)
+     *
+     * @param degreeFToC The temperature in Fahrenheit
+     * @return The temperature in Celsius
+     */
     private static double convFahrenheitToCelsius(double degreeFToC){
-        return (degreeFToC - 32)* 5 / 9;
+        return (degreeFToC - FAHRENHEIT_FREEZING_POINT)* CELSIUS_CONVERSION_SCALE;
     }
 
+    /**
+     * Converts a temperature from Celsius to Fahrenheit.
+     * Formula: (Celsius  * (5/9) + 32)
+     *
+     * @param degreeCToF The temperature in Celsius
+     * @return The temperature in Celsius
+     */
     private static double convCelsiusToFahrenheit(double degreeCToF){
-        return (degreeCToF * 5 / 9) + 32;
+        return (degreeCToF * CELSIUS_CONVERSION_SCALE) + FAHRENHEIT_FREEZING_POINT;
     }
 }
